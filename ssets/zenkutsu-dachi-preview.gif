@@ -1,0 +1,15 @@
+# Coordinate per il ginocchio sinistro
+        anca = [landmarks[mp_pose.PoseLandmark.LEFT_HIP.value].x, landmarks[mp_pose.PoseLandmark.LEFT_HIP.value].y]
+        ginocchio = [landmarks[mp_pose.PoseLandmark.LEFT_KNEE.value].x, landmarks[mp_pose.PoseLandmark.LEFT_KNEE.value].y]
+        caviglia = [landmarks[mp_pose.PoseLandmark.LEFT_ANKLE.value].x, landmarks[mp_pose.PoseLandmark.LEFT_ANKLE.value].y]
+        
+        angolo = calcola_angolo(anca, ginocchio, caviglia)
+        
+        # Esempio logica di punteggio per Zenkutsu-Dachi (Target teorico ~90°-100°)
+        punteggio_posizione = 10.0 - abs(90 - angolo) * 0.1
+        
+        cv2.putText(frame, f"Angolo Ginocchio: {int(angolo)} deg", (10, 40), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+        cv2.putText(frame, f"Score Posizione: {max(0, round(punteggio_posizione, 2))}", (10, 80), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 0), 2)
+
+    cv2.imshow('Arbitraggio Kata IA', frame)
+    if cv2.waitKey(10) & 0xFF == ord('q'):
