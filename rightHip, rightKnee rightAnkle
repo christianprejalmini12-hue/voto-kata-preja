@@ -1,0 +1,41 @@
+if (poses.isNotEmpty) {
+        final pose = poses.first;
+
+        // 1. Coordinate Gamba Sinistra
+        final leftHip = pose.landmarks[PoseLandmarkType.leftHip];
+        final leftKnee = pose.landmarks[PoseLandmarkType.leftKnee];
+        final leftAnkle = pose.landmarks[PoseLandmarkType.leftAnkle];
+
+        // 2. Coordinate Gamba Destra
+        final rightHip = pose.landmarks[PoseLandmarkType.rightHip];
+        final rightKnee = pose.landmarks[PoseLandmarkType.rightKnee];
+        final rightAnkle = pose.landmarks[PoseLandmarkType.rightAnkle];
+
+        if (leftHip != null && leftKnee != null && leftAnkle != null &&
+            rightHip != null && rightKnee != null && rightAnkle != null) {
+          
+          // Calcolo angolo sinistro
+          double leftAngle = _calculateAngle(
+            Point(leftHip.x, leftHip.y),
+            Point(leftKnee.x, leftKnee.y),
+            Point(leftAnkle.x, leftAnkle.y),
+          );
+
+          // Calcolo angolo destro
+          double rightAngle = _calculateAngle(
+            Point(rightHip.x, rightHip.y),
+            Point(rightKnee.x, rightKnee.y),
+            Point(rightAnkle.x, rightAnkle.y),
+          );
+
+          // Identifica la gamba anteriore (quella con l'angolo più chiuso)
+          double activeKneeAngle = min(leftAngle, rightAngle);
+
+          setState(() {
+            _kneeAngle = activeKneeAngle;
+            // Valutazione sulla gamba d'appoggio attiva (Target 90°)
+            double deviazione = (90 - _kneeAngle).abs();
+            _technicalScore = (10.0 - (deviazione * 0.1)).clamp(0.0, 10.0);
+          });
+        }
+      }
