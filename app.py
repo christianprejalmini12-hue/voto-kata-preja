@@ -16,7 +16,21 @@ def calcola_angolo(a, b, c):
     radianti = np.arctan2(c[1] - b[1], c[0] - b[0]) - np.arctan2(a[1] - b[1], a[0] - b[0])
     angolo = np.abs(radianti * 180.0 / np.pi)
     return 360.0 - angolo if angolo > 180.0 else angolo
-
+KATA_LIST = [
+    "Heian Shodan",
+    "Heian Nidan",
+    "Heian Sandan",
+    "Heian Yondan",
+    "Heian Godan",
+    "Tekki Shodan",
+    "Bassai Dai",
+    "Kanku Dai",
+    "Kanku Sho",
+    "Unsu",
+    "Enpi",
+    "Jion",
+    "Anan",
+]
 def analizza_video(video_path):
     cap = cv2.VideoCapture(video_path)
     fps = int(cap.get(cv2.CAP_PROP_FPS)) or 30
@@ -117,18 +131,4 @@ if uploaded_file:
             st.line_chart(pd.DataFrame({"Frame": range(len(angoli)), "Angolo Ginocchio (°)": angoli}).set_index("Frame"))
 else:
     st.info("👈 Carica un video nella barra a sinistra per iniziare l'analisi.")
-KATA_LIST = [
-    "Heian Shodan",
-    "Heian Nidan",
-    "Heian Sandan",
-    "Heian Yondan",
-    "Heian Godan",
-    "Tekki Shodan",
-    "Bassai Dai",
-    "Kanku Dai",
-    "Kanku Sho",
-    "Unsu",
-    "Enpi",
-    "Jion",
-    "Anan",
-]
+  
