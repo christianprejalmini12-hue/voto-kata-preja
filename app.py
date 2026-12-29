@@ -117,3 +117,18 @@ if uploaded_file:
             st.line_chart(pd.DataFrame({"Frame": range(len(angoli)), "Angolo Ginocchio (°)": angoli}).set_index("Frame"))
 else:
     st.info("👈 Carica un video nella barra a sinistra per iniziare l'analisi.")
+KATA_LIST = [
+    "Heian Shodan",
+    "Heian Nidan",
+    "Heian Sandan",
+    "Heian Yondan",
+    "Heian Godan",
+    "Tekki Shodan",
+    "Bassai Dai",
+    "Kanku Dai",
+    "Kanku Sho",
+    "Unsu",
+    "Enpi",
+    "Jion",
+    "Anan",
+]
