@@ -8,8 +8,13 @@ import pandas as pd
 st.set_page_config(page_title="Voto Kata Preja - IA Referee", page_icon="🥋", layout="wide")
 st.title("🥋 Voto Kata Preja — Arbitro IA & Punteggio WKF")
 
-mp_pose = mp.solutions.pose
-mp_drawing = mp.solutions.drawing_utils
+mp_solutions = getattr(mp, "solutions", None)
+if mp_solutions is not None:
+    mp_pose = mp_solutions.pose
+    mp_drawing = mp_solutions.drawing_utils
+else:
+    mp_pose = None
+    mp_drawing = None
 
 def calcola_angolo(a, b, c):
     a, b, c = np.array(a), np.array(b), np.array(c)
